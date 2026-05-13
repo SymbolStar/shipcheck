@@ -38,7 +38,7 @@ regex = '''\bghr_[0-9A-Za-z]{36}\b'''
 [[rules]]
 id = "secret.openai-api-key"
 description = "OpenAI API key"
-regex = '''\bsk-[A-Za-z0-9]{32,}\b'''
+regex = '''\bsk-[A-Za-z0-9]{48}\b'''
 
 [[rules]]
 id = "secret.openai-project-key"
