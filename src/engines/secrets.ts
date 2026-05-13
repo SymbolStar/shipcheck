@@ -27,12 +27,22 @@ function loadRules(): SecretRule[] {
 
 const secretRules = loadRules();
 
+function compileRule(regex: string): RegExp {
+  let source = regex.replaceAll('\\"', '"');
+  let flags = 'gu';
+  if (source.startsWith('(?i)')) {
+    source = source.slice(4);
+    flags += 'i';
+  }
+  return new RegExp(source, flags);
+}
+
 export const secretsEngine: Engine = ({ content, file }) => {
   if (!content) return [];
   return secretRules.flatMap((rule) =>
     regexFindings({
       content,
-      regex: new RegExp(rule.regex, 'gu'),
+      regex: compileRule(rule.regex),
       ruleId: rule.id,
       category: 'secrets',
       severity: 'critical',

@@ -1,0 +1,1 @@
+PNG is mentioned in prose but no binary asset is shipped.

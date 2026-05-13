@@ -1,0 +1,1 @@
+origin=git@github.com:Symbolstarx/private-tool.git

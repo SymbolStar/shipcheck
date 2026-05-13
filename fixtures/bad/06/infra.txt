@@ -1,0 +1,3 @@
+service=http://10.12.1.4:3000
+tail=node.tailabc123.ts.net
+local=nas.local
