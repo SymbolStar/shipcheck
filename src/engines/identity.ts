@@ -20,12 +20,12 @@ const rules = [
   {
     ruleId: 'identity.macos-home-path',
     message: 'macOS home absolute path',
-    regex: /\/Users\/[A-Za-z0-9._-]+(?:\/[A-Za-z0-9._ -]+)*/gu,
+    regex: /\/Users\/[A-Za-z0-9._-]+(?:\/[A-Za-z0-9._-]+){0,8}/gu,
   },
   {
     ruleId: 'identity.linux-home-path',
     message: 'Linux home absolute path',
-    regex: /\/home\/[A-Za-z0-9._-]+(?:\/[A-Za-z0-9._ -]+)*/gu,
+    regex: /\/home\/[A-Za-z0-9._-]+(?:\/[A-Za-z0-9._-]+){0,8}/gu,
   },
   {
     ruleId: 'identity.ssh-fingerprint',
