@@ -2,7 +2,7 @@ import path from 'node:path';
 import type { Engine } from '../types.js';
 import { makeFinding } from '../finding.js';
 
-const firstPerson = /(我|我们|本人|我家|我老板|我同事|昨天|今天|Scott)/u;
+const firstPerson = /(我|我们|本人|我家|我老板|我同事|昨天|今天)/u;
 const relation = /(家|老板|同事|客户|朋友|手机|邮箱|地址|昨天|真实|私有)/u;
 
 export const softNLEngine: Engine = ({ content, file }) => {

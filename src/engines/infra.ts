@@ -38,7 +38,7 @@ const rules = [
   {
     ruleId: 'infra.private-git-remote',
     message: 'Private git remote URL',
-    regex: /(?:git@|https?:\/\/)(?:github\.com[:/][^\s]+\/(?:private|internal|Symbolstarx|clawd)[^\s]*|gitlab\.(?:lan|local)[^\s]*|[A-Za-z0-9.-]+\.(?:lan|local)[:/][^\s]+)/giu,
+    regex: /(?:git@|https?:\/\/)(?:github\.com[:/][^\s]+\/(?:private|internal|secret)[^\s]*|gitlab\.(?:lan|local)[^\s]*|[A-Za-z0-9.-]+\.(?:lan|local)[:/][^\s]+)/giu,
   },
 ];
 
