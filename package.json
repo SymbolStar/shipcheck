@@ -1,0 +1,42 @@
+{
+  "name": "@symbolstar/shipcheck",
+  "version": "0.1.0",
+  "description": "Best-effort pre-publish PII and secret check for npm packages.",
+  "type": "module",
+  "license": "MIT",
+  "bin": {
+    "shipcheck": "./dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "rules",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "test": "vitest run",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "ci": "npm run build && npm test && npm run lint"
+  },
+  "dependencies": {
+    "chalk": "^5.6.2",
+    "commander": "^14.0.2",
+    "ignore": "^7.0.5",
+    "toml": "^3.0.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.1",
+    "@types/node": "^24.10.1",
+    "eslint": "^9.39.1",
+    "prettier": "^3.6.2",
+    "tsup": "^8.5.0",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.46.4",
+    "vitest": "^4.0.10"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
