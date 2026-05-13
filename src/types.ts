@@ -39,7 +39,6 @@ export interface ScanOptions {
   includeDeps: boolean;
   includeGit: boolean;
   maxSizeBytes: number;
-  useGitleaks: boolean;
   severityThreshold: Severity;
 }
 

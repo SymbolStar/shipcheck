@@ -12,7 +12,6 @@ async function scanFixture(kind: 'good' | 'bad', index: string) {
     includeDeps: false,
     includeGit: false,
     maxSizeBytes: 10 * 1024 * 1024,
-    useGitleaks: false,
     severityThreshold: 'high',
   });
 }

@@ -18,7 +18,6 @@ shipcheck --scan-mode=dir ./path/to/repo
 shipcheck [path]
 shipcheck init
 shipcheck --allow <finding-id>
-shipcheck --use-gitleaks
 shipcheck --scan-mode=dir|npm
 shipcheck --format=stylish|json
 shipcheck --severity-threshold=high
@@ -41,3 +40,7 @@ fixtures/** # rule:secret.aws-access-key
 ## Reports
 
 Stylish output is the default. JSON output writes `.shipcheck/last-report.json` with tool version, git SHA, file list, and findings.
+
+## Roadmap
+
+v0.2 will integrate gitleaks for expanded secret scanning.

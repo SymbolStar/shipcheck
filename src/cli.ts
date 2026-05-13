@@ -23,7 +23,6 @@ async function main() {
     .version(packageJson.version)
     .argument('[path]', 'path to scan', '.')
     .option('--allow <finding-id>', 'append an allow entry for a finding')
-    .option('--use-gitleaks', 'reserved: delegate secrets to local gitleaks when available')
     .option('--scan-mode <mode>', 'npm or dir', 'npm')
     .option('--format <format>', 'stylish or json', 'stylish')
     .option('--severity-threshold <severity>', 'minimum blocking severity', 'high')
@@ -49,16 +48,12 @@ async function main() {
       if (!['npm', 'dir'].includes(options.scanMode)) throw new Error('--scan-mode must be npm or dir');
       if (!['stylish', 'json'].includes(options.format)) throw new Error('--format must be stylish or json');
       if (!severities.includes(options.severityThreshold)) throw new Error('--severity-threshold is invalid');
-      if (options.useGitleaks) {
-        console.error(chalk.yellow('--use-gitleaks is accepted in v0.1; built-in secret rules are used if delegation is unavailable.'));
-      }
       const result = await scan({
         root,
         scanMode: options.scanMode,
         includeDeps: Boolean(options.includeDeps),
         includeGit: Boolean(options.includeGit),
         maxSizeBytes: parseSize(options.maxSize),
-        useGitleaks: Boolean(options.useGitleaks),
         severityThreshold: options.severityThreshold as Severity,
       });
       if (options.format === 'json') {
