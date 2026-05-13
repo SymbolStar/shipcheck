@@ -1,0 +1,151 @@
+title = "shipcheck gitleaks subset"
+
+[[rules]]
+id = "secret.aws-access-key"
+description = "AWS access key"
+regex = '''\b(AKIA|ASIA)[0-9A-Z]{16}\b'''
+
+[[rules]]
+id = "secret.aws-secret-key"
+description = "AWS secret key assignment"
+regex = '''(?i)aws(.{0,20})?(secret|private)?(.{0,20})?(key|token)(.{0,20})?['\"]?[0-9a-zA-Z/+]{40}['\"]?'''
+
+[[rules]]
+id = "secret.github-pat-classic"
+description = "GitHub classic personal access token"
+regex = '''\bghp_[0-9A-Za-z]{36}\b'''
+
+[[rules]]
+id = "secret.github-oauth"
+description = "GitHub OAuth token"
+regex = '''\bgho_[0-9A-Za-z]{36}\b'''
+
+[[rules]]
+id = "secret.github-user-token"
+description = "GitHub user token"
+regex = '''\bghu_[0-9A-Za-z]{36}\b'''
+
+[[rules]]
+id = "secret.github-server-token"
+description = "GitHub server token"
+regex = '''\bghs_[0-9A-Za-z]{36}\b'''
+
+[[rules]]
+id = "secret.github-refresh-token"
+description = "GitHub refresh token"
+regex = '''\bghr_[0-9A-Za-z]{36}\b'''
+
+[[rules]]
+id = "secret.openai-api-key"
+description = "OpenAI API key"
+regex = '''\bsk-[A-Za-z0-9]{32,}\b'''
+
+[[rules]]
+id = "secret.openai-project-key"
+description = "OpenAI project API key"
+regex = '''\bsk-proj-[A-Za-z0-9_-]{32,}\b'''
+
+[[rules]]
+id = "secret.anthropic-api-key"
+description = "Anthropic API key"
+regex = '''\bsk-ant-[A-Za-z0-9_-]{32,}\b'''
+
+[[rules]]
+id = "secret.google-api-key"
+description = "Google API key"
+regex = '''\bAIza[0-9A-Za-z_-]{35}\b'''
+
+[[rules]]
+id = "secret.google-oauth"
+description = "Google OAuth client secret"
+regex = '''\bGOCSPX-[0-9A-Za-z_-]{28,}\b'''
+
+[[rules]]
+id = "secret.slack-token"
+description = "Slack token"
+regex = '''\bxox[baprs]-[0-9A-Za-z-]{10,}\b'''
+
+[[rules]]
+id = "secret.slack-webhook"
+description = "Slack webhook URL"
+regex = '''https://hooks\.slack\.com/services/[A-Z0-9]{8,}/[A-Z0-9]{8,}/[A-Za-z0-9]{20,}'''
+
+[[rules]]
+id = "secret.jwt"
+description = "JWT token"
+regex = '''\beyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}\b'''
+
+[[rules]]
+id = "secret.pem-private-key"
+description = "PEM private key block"
+regex = '''-----BEGIN [A-Z ]*PRIVATE KEY-----'''
+
+[[rules]]
+id = "secret.rsa-private-key"
+description = "RSA private key block"
+regex = '''-----BEGIN RSA PRIVATE KEY-----'''
+
+[[rules]]
+id = "secret.ssh-private-key"
+description = "OpenSSH private key block"
+regex = '''-----BEGIN OPENSSH PRIVATE KEY-----'''
+
+[[rules]]
+id = "secret.azure-storage-key"
+description = "Azure storage key assignment"
+regex = '''(?i)(accountkey|storage.*key)\s*[=:]\s*['\"]?[A-Za-z0-9+/]{80,}={0,2}['\"]?'''
+
+[[rules]]
+id = "secret.azure-connection-string"
+description = "Azure storage connection string"
+regex = '''DefaultEndpointsProtocol=https;AccountName=[^;]+;AccountKey=[A-Za-z0-9+/]{40,}={0,2}'''
+
+[[rules]]
+id = "secret.npm-token"
+description = "npm auth token"
+regex = '''\bnpm_[A-Za-z0-9]{36}\b'''
+
+[[rules]]
+id = "secret.vercel-token"
+description = "Vercel token assignment"
+regex = '''(?i)vercel(.{0,20})?(token|key)\s*[=:]\s*['\"]?[A-Za-z0-9]{24,}['\"]?'''
+
+[[rules]]
+id = "secret.netlify-token"
+description = "Netlify token assignment"
+regex = '''(?i)netlify(.{0,20})?(token|key)\s*[=:]\s*['\"]?[A-Za-z0-9_-]{24,}['\"]?'''
+
+[[rules]]
+id = "secret.stripe-live-key"
+description = "Stripe live key"
+regex = '''\b(?:sk|pk)_live_[0-9A-Za-z]{24,}\b'''
+
+[[rules]]
+id = "secret.sendgrid-key"
+description = "SendGrid API key"
+regex = '''\bSG\.[A-Za-z0-9_-]{16,}\.[A-Za-z0-9_-]{16,}\b'''
+
+[[rules]]
+id = "secret.discord-webhook"
+description = "Discord webhook URL"
+regex = '''https://discord(?:app)?\.com/api/webhooks/[0-9]{17,20}/[A-Za-z0-9_-]{40,}'''
+
+[[rules]]
+id = "secret.telegram-bot-token"
+description = "Telegram bot token"
+regex = '''\b[0-9]{8,10}:[A-Za-z0-9_-]{35}\b'''
+
+[[rules]]
+id = "secret.cloudflare-token"
+description = "Cloudflare token assignment"
+regex = '''(?i)cloudflare(.{0,20})?(token|key)\s*[=:]\s*['\"]?[A-Za-z0-9_-]{30,}['\"]?'''
+
+[[rules]]
+id = "secret.digitalocean-token"
+description = "DigitalOcean token assignment"
+regex = '''(?i)(digitalocean|do)(.{0,20})?(token|key)\s*[=:]\s*['\"]?[A-Za-z0-9_-]{40,}['\"]?'''
+
+[[rules]]
+id = "secret.generic-bearer-token"
+description = "Bearer token literal"
+regex = '''(?i)authorization:\s*bearer\s+[A-Za-z0-9._~+/=-]{24,}'''
