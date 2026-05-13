@@ -1,0 +1,3 @@
+rules/gitleaks-subset.toml # rule:secret.pem-private-key
+rules/gitleaks-subset.toml # rule:secret.rsa-private-key
+rules/gitleaks-subset.toml # rule:secret.ssh-private-key

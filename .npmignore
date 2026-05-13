@@ -1,0 +1,7 @@
+fixtures/
+test/
+src/
+docs/
+*.config.*
+PRD.md
+.github/
